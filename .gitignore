@@ -46,10 +46,9 @@
 
 # ---------------- Documentation / lab statements ----------------
 !*.md
-# Uncomment if you version lab statements or input data:
-# !*.pdf
-# !*.txt
-# !*.csv
+!*.pdf
+!*.txt
+!*.csv
 
 # =========================================================
 # 4) Re-exclude build / environment / IDE directories
