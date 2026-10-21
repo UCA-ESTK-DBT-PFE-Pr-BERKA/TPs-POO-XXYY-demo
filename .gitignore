@@ -1,68 +1,72 @@
-# Prerequisites
-*.d
+# =========================================================
+#  Whitelist .gitignore — only source & essential files
+#  Rule: ignore everything, then re-include what we want.
+#  Order matters: the LAST matching pattern wins.
+# =========================================================
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+# 1) Ignore everything
+*
 
-# Precompiled Headers
-*.gch
-*.pch
+# 2) Re-include all directories so Git can descend into them
+!*/
 
-# Linker files
-*.ilk
+# 3) Repository meta files
+!.gitignore
+!.gitattributes
+!README.md
+!LICENSE
 
-# Debugger Files
-*.pdb
+# ---------------- C / C++ sources ----------------
+!*.c
+!*.cpp
+!*.cc
+!*.cxx
+!*.h
+!*.hpp
+!*.hh
+!*.hxx
+!CMakeLists.txt
+!*.cmake
+!Makefile
+!makefile
 
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-*.so.*
+# ---------------- Java sources ----------------
+!*.java
+!pom.xml
+!build.gradle
+!build.gradle.kts
+!settings.gradle
+!settings.gradle.kts
 
-# Fortran module files
-*.mod
-*.smod
+# ---------------- Python sources ----------------
+!*.py
+!requirements.txt
+!pyproject.toml
 
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
+# ---------------- Documentation / lab statements ----------------
+!*.md
+# Uncomment if you version lab statements or input data:
+# !*.pdf
+# !*.txt
+# !*.csv
 
-# Executables
-*.exe
-*.out
-*.app
-
-# Build directories
+# =========================================================
+# 4) Re-exclude build / environment / IDE directories
+#    (placed last so they override the whitelist above,
+#     e.g. generated .java/.py files inside build folders)
+# =========================================================
 build/
-Build/
-build-*/
-
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
-
-# Temporary files
-*.tmp
-*.log
-*.bak
-*.swp
-
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
-# test output & cache
-Testing/
-.cache/
+cmake-build-*/
+out/
+bin/
+obj/
+target/
+.gradle/
+__pycache__/
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+.vs/
+.ipynb_checkpoints/
