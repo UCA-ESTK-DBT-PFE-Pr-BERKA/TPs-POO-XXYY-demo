@@ -42,6 +42,7 @@
 !*.py
 !requirements.txt
 !pyproject.toml
+!*.ipynb
 
 # ---------------- Documentation / lab statements ----------------
 !*.md
